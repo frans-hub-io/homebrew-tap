@@ -1,0 +1,57 @@
+name: update
+
+on:
+  schedule:
+    - cron: "23 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update
+
+jobs:
+  fastcluster:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_ANALYTICS: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab
+      - name: write the formula of the newest release
+        id: formula
+        run: |
+          set -euo pipefail
+          tag=$(gh release view --repo frans-hub-io/fastcluster --json tagName --jq .tagName)
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::unexpected tag"; exit 1; }
+          cd "$RUNNER_TEMP"
+          gh release download "$tag" --repo frans-hub-io/fastcluster --pattern SHA256SUMS --pattern SHA256SUMS.sigstore.json
+          cosign verify-blob --bundle SHA256SUMS.sigstore.json \
+            --certificate-identity "https://github.com/frans-hub-io/fastcluster/.github/workflows/release.yml@refs/tags/$tag" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com SHA256SUMS
+          cd "$GITHUB_WORKSPACE"
+          scripts/formula.sh "${tag#v}" "$RUNNER_TEMP/SHA256SUMS" > "$RUNNER_TEMP/fastcluster.rb"
+          cp "$RUNNER_TEMP/fastcluster.rb" Formula/fastcluster.rb
+          printf 'version=%s\n' "${tag#v}" >> "$GITHUB_OUTPUT"
+          if git diff --quiet; then changed=false; else changed=true; fi
+          printf 'changed=%s\n' "$changed" >> "$GITHUB_OUTPUT"
+      - name: test and publish
+        if: steps.formula.outputs.changed == 'true'
+        env:
+          VERSION: ${{ steps.formula.outputs.version }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qam "fastcluster $VERSION"
+          eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          brew tap frans-hub-io/tap "$GITHUB_WORKSPACE"
+          brew install frans-hub-io/tap/fastcluster
+          brew test frans-hub-io/tap/fastcluster
+          git push origin HEAD:main

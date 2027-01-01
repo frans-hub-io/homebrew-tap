@@ -5,23 +5,23 @@ class Fastcluster < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/frans-hub-io/fastcluster/releases/download/v0.1.1/fastcluster_0.1.1_darwin_arm64.tar.gz"
-      sha256 "4309300f08d6f27c461267ab934871d21c9fba4a211e6baa06dd5bf78cc5632a"
+      url "https://github.com/frans-hub-io/fastcluster/releases/download/v0.1.2/fastcluster_0.1.2_darwin_arm64.tar.gz"
+      sha256 "81f81d0deaf533135638a1013f3ce19ed1b6452cd5f118661481c16fa6299909"
     end
     on_intel do
-      url "https://github.com/frans-hub-io/fastcluster/releases/download/v0.1.1/fastcluster_0.1.1_darwin_amd64.tar.gz"
-      sha256 "b16e4add93a0e93f5884705ad50a32b1c9f90f7d2cabdab259091cc3446ec636"
+      url "https://github.com/frans-hub-io/fastcluster/releases/download/v0.1.2/fastcluster_0.1.2_darwin_amd64.tar.gz"
+      sha256 "e0a30ba03de12e93cb58e6a4e9798229a2f18e43258940c5a8567e7dfc4b867a"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/frans-hub-io/fastcluster/releases/download/v0.1.1/fastcluster_0.1.1_linux_arm64.tar.gz"
-      sha256 "8b34515160fa0d2d9dcb944f4ff1948b35d6e7d2c3b7b23ea6dd2a3aba01ebeb"
+      url "https://github.com/frans-hub-io/fastcluster/releases/download/v0.1.2/fastcluster_0.1.2_linux_arm64.tar.gz"
+      sha256 "dd0ff61aebddf626132ce49b76ceea8f928cb6b40509fb418670711d1440807a"
     end
     on_intel do
-      url "https://github.com/frans-hub-io/fastcluster/releases/download/v0.1.1/fastcluster_0.1.1_linux_amd64.tar.gz"
-      sha256 "19beb35230a521239b41da4f85c6518d4ea95ee3399783f52eec7448cf680246"
+      url "https://github.com/frans-hub-io/fastcluster/releases/download/v0.1.2/fastcluster_0.1.2_linux_amd64.tar.gz"
+      sha256 "ba6b89005b919b47a32fec08c55927aa0d685db8eb4fbf367183f2d303939a69"
     end
   end
 

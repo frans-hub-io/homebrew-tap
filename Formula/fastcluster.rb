@@ -1,7 +1,6 @@
 class Fastcluster < Formula
   desc "Command-line program for FastCluster virtual Kubernetes clusters"
   homepage "https://fastcluster.franshub.io"
-  version "0.1.1"
   license "Apache-2.0"
 
   on_macos do

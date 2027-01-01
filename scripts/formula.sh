@@ -3,14 +3,12 @@
 set -euo pipefail
 version=$1 sums=$2
 
-fail()
-{
+fail() {
   echo "$1" >&2
   exit 1
 }
 
-sha()
-{
+sha() {
   local s
   s=$(awk -v f="fastcluster_${version}_$1.tar.gz" '$2 == f || $2 == "*" f { print $1 }' "${sums}")
   if [[ ! "${s}" =~ ^[0-9a-f]{64}$ ]]; then fail "no checksum for $1"; fi
@@ -27,7 +25,6 @@ cat <<EOF
 class Fastcluster < Formula
   desc "Command-line program for FastCluster virtual Kubernetes clusters"
   homepage "https://fastcluster.franshub.io"
-  version "${version}"
   license "Apache-2.0"
 
   on_macos do

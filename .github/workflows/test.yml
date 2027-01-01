@@ -31,7 +31,7 @@ jobs:
           if [ -d /home/linuxbrew/.linuxbrew ]; then eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"; fi
           brew tap frans-hub-io/tap "$GITHUB_WORKSPACE"
           brew trust --formula frans-hub-io/tap/fastcluster
-          brew style frans-hub-io/tap
+          brew style frans-hub-io/tap/fastcluster
           brew audit --strict --online frans-hub-io/tap/fastcluster
           brew install frans-hub-io/tap/fastcluster
           brew test frans-hub-io/tap/fastcluster
